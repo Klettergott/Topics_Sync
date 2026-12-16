@@ -17,13 +17,14 @@ The conversion table lives in `CLAUDE.md` §6. This skill is the working checkli
 1. **Frontmatter**: only template keys, valid YAML, lists in `[a, b]` form, wikilinks in quotes (`"[[X]]"`).
 2. **One H1** = title, directly after frontmatter. Sections `##`, subsections `###`, nothing deeper than `####`, no skipped levels.
 3. **Blank line** before and after every heading, list, table, code block, callout and `<details>` block. Inside `<details>`: blank line after `</summary>`, so Markdown in the answer renders.
-4. **Links**: `[[Exact Filename]]` or `[[Exact Filename|Label]]`; inside table cells write `[[Exact Filename\|Label]]`. External links as `[text](https://…)`, never bare URLs in prose.
-5. **Callouts**: Obsidian syntax only (`> [!info]`, `> [!tip]`, `> [!warning]`, `> [!danger]`), one paragraph each, no nesting.
-6. **Tables**: header row + separator, same column count per row, no multi-line cells, no `|` except escaped.
-7. **Code**: always fenced with a language; inline code for commands, filenames, keys.
-8. **Mermaid**: follow the Diagram rules below.
-9. **No raw HTML** except `<details>`, `<summary>`. No inline styles, no scripts, no iframes.
-10. **Characters**: Unicode emoji ✅ ⚠️ ⏳ allowed; no smart-quote filenames; UTF-8, LF line endings, file ends with one newline.
+4. **Citations**: `([S1](https://…))` after every factual claim (CLAUDE.md §10.1); plain Markdown links, no footnotes.
+5. **Links**: `[[Exact Filename]]` or `[[Exact Filename|Label]]`; inside table cells write `[[Exact Filename\|Label]]`. External links as `[text](https://…)`, never bare URLs in prose.
+6. **Callouts**: Obsidian syntax only (`> [!info]`, `> [!tip]`, `> [!warning]`, `> [!danger]`), one paragraph each, no nesting.
+7. **Tables**: header row + separator, same column count per row, no multi-line cells, no `|` except escaped.
+8. **Code**: always fenced with a language; inline code for commands, filenames, keys.
+9. **Mermaid**: follow the Diagram rules below.
+10. **No raw HTML** except `<details>`, `<summary>`. No inline styles, no scripts, no iframes.
+11. **Characters**: Unicode emoji ✅ ⚠️ ⏳ allowed; no smart-quote filenames; UTF-8, LF line endings, file ends with one newline.
 
 ## Diagram rules
 - Relation overview → `mindmap` (default for section 4); `graph LR` when edges need labels.
@@ -42,4 +43,6 @@ The conversion table lives in `CLAUDE.md` §6. This skill is the working checkli
 - [ ] Mermaid blocks validated.
 - [ ] Tables have consistent column counts.
 - [ ] `<details>` blocks are closed and have the blank line.
-- [ ] Sources section present with tiers (notes only).
+- [ ] Every factual claim has an inline `([S<n>](url))` citation; every Sources row is cited; citation URLs match the table.
+- [ ] Every source link returns a page without login or paywall (see `versioned-pr` link check).
+- [ ] Sources section present with tiers and "Read further" (notes only).

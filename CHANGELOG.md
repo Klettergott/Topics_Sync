@@ -14,8 +14,10 @@ Note versions live in each note's frontmatter; the ruleset version lives in `CLA
 - Skills in `.claude/skills/`: `topic-note`, `master-glossary`, `bookstack-markdown`, `source-research`, `versioned-pr`, `ruleset-evolution`, `vault-maintenance`.
 - `CHANGELOG.md` (this file).
 
+- Locked rule §10.1 (owner request): every factual claim is cited inline with `([S<n>](url))` to a publicly accessible source; Sources table with IDs, publisher and "Read further"; link check before every PR.
+
 ### Changed
 - `README.md` — describes the repo, workflow and planned work.
 
 ### Ruleset
-- 1.0.0 — initial ruleset.
+- 1.0.0 — initial ruleset, including owner rule §10.1 on cited, accessible sources (added before first release).

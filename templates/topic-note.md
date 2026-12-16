@@ -20,8 +20,8 @@ status: new
 > **Core in one line:** <the essence in 15 words or fewer>
 
 ## 1. Definition
-- **Simple:** <one sentence a 12-year-old could understand>
-- **Precise:** <one sentence with proper terminology>
+- **Simple:** <one sentence a 12-year-old could understand> ([S1](<url>))
+- **Precise:** <one sentence with proper terminology> ([S1](<url>))
 - **Other meanings:** <only if relevant, one line each>
 
 ## 2. In a sentence
@@ -31,7 +31,7 @@ status: new
 ## 3. Area of involvement
 | Field | Role of the topic there | Why it matters |
 |---|---|---|
-| <field> | <role> | <why> |
+| <field> | <role> ([S2](<url>)) | <why> |
 
 ## 4. Relation map
 ```mermaid
@@ -59,7 +59,7 @@ mindmap
 - **Mental model / analogy:** <analogy>
 - **Key question to ask:** <question>
 - **Practical methods & tools:** <methods, commands, tools>
-- **Go deeper:** <types of resources; name specific ones only if verified>
+- **Go deeper:** <linked resources only, ideally from Sources ([S1](<url>)); no unlinked names>
 
 ## 7. Memorize the core
 - **Memory hook:** <best technique: vivid image, analogy, acronym, keyword, story, rhyme or chunking, in 1–2 lines>
@@ -79,12 +79,16 @@ mindmap
 </details>
 
 ## 9. Sources
-| # | Source | Tier | Used for | Accessed |
-|---|---|---|---|---|
-| 1 | [<title>](<url>) | A | <claims / section> | <YYYY-MM-DD> |
-| 2 | [<title>](<url>) | B | <claims / section> | <YYYY-MM-DD> |
+Every factual claim above links to one of these with `([S<n>](<url>))`. All links are public (no login or paywall) and were opened when the note was written.
 
-**Source check:** <sufficient / needs more sources: what kind>
+| # | Source | Publisher | Tier | Backs | Accessed |
+|---|---|---|---|---|---|
+| S1 | [<exact page title>](<https deep link>) | <org> | A | <sections / claims> | <YYYY-MM-DD> |
+| S2 | [<exact page title>](<https deep link>) | <org> | B | <sections / claims> | <YYYY-MM-DD> |
+
+**Read further:** <1–3 of the sources above that are best for learning more, with one line on why>
+
+**Source check:** <sufficient / needs more sources: what kind>; unsourced ⚠️ claims: <none / list>
 
 ## 10. My notes
 - [ ] Explained it to someone / out loud

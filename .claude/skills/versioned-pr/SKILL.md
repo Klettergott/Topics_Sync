@@ -33,6 +33,12 @@ Then turn `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` (repo bump per §7.2) an
 
 ## 4. Checks (all must pass, or the PR says which failed and why)
 - `bookstack-markdown` pre-commit checklist for every changed `.md` under `Topics/`.
+- **Link check (CLAUDE.md §10.1):** extract every `https://` link from changed notes and request each one, e.g.
+  ```bash
+  grep -ohE 'https://[^) ]+' <changed files> | sort -u | while read u; do
+    printf '%s %s\n' "$(curl -s -o /dev/null -L -w '%{http_code}' "$u")" "$u"; done
+  ```
+  Every link must return 200 (or a redirect to 200). If this environment's network blocks a host, open it with a web-fetch tool instead and note "checked via fetch". Replace or remove any dead or login-only link before opening the PR, and report the count as "Links OK n/n".
 - No file outside the task scope changed (`git diff --stat`).
 - No secrets: `git diff | grep -iE "token|secret|password"` reviewed.
 - Once `sync.py` exists (planned): `python sync.py --dry-run` against the branch shows the expected pages/tags.

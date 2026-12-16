@@ -106,7 +106,7 @@ Every topic note follows `templates/topic-note.md` exactly: same frontmatter key
 - Concise: bullets and tables, no filler. Scannable in under 2 minutes.
 - Concrete examples over abstract description.
 - Accuracy first: mark uncertain or disputed claims with ⚠️ and time-sensitive facts with ⏳ plus month/year (`⏳ Dec 2026`).
-- No invented sources, statistics, version numbers or quotes.
+- No invented sources, statistics, version numbers or quotes. Every factual claim carries an inline citation (§10.1).
 
 ## 6. BookStack-compatible Markdown 🔧
 
@@ -127,6 +127,7 @@ The source must look right in **both** Obsidian and BookStack. BookStack's Markd
 | Task lists | `- [ ]` / `- [x]` | Kept |
 | Code | Fenced blocks **with a language** (` ```bash `, ` ```text `) | Kept |
 | Emoji markers | ✅ ⚠️ ⏳ as plain Unicode | Kept |
+| Citations | `([S1](https://…))` plain Markdown link (§10.1) | Kept |
 | Images | PLANNED: `Topics/<Area>/_assets/<file>`, embedded with standard `![alt](path)` | Uploads as page image (planned) |
 
 **Tags** (frontmatter → BookStack tags, name/value pairs):
@@ -185,7 +186,21 @@ The ruleset grows with the work. Procedure lives in `.claude/skills/ruleset-evol
 - Skills follow the same split: refining a step is adaptive; changing what a skill produces is locked.
 - Keep the ruleset lean: merge duplicate rules, delete rules that no longer apply (logged), and keep this file under ~400 lines by moving detail into skills.
 
-## 10. Sources and self-evaluation 🔧
+## 10. Sources and self-evaluation
+
+### 10.1 Cited, accessible sources 🔒 (owner rule, 2026-12-16)
+
+Purpose: keep hallucinated facts to a minimum, and let the reader follow every source to learn more.
+
+1. **Every factual claim is cited inline.** Definitions, how-it-works statements, numbers, versions, dates, limits, history, comparisons and "X is used for Y" statements end with a citation link: `… uses UDP port 53. ([S1](https://www.rfc-editor.org/rfc/rfc1035))`. One citation may cover a whole bullet or table row if one source backs all of it.
+2. **Citation format:** `([S<n>](<url>))` or `([S1](<url>), [S2](<url>))`. `S<n>` matches the row `#` in the note's "Sources" table. Plain Markdown links only: they work in Obsidian, BookStack, GitHub and exports. No footnotes (`[^1]`, BookStack does not render them) and no wikilinks to sources.
+3. **Every source has a working, publicly accessible link**: opens without login, paywall or account, over `https://`. Prefer stable, deep links (the exact RFC section, docs page or paper landing page) over home pages or search results.
+4. **Only cite what was opened in this task**, and only for what it actually says. If a claim cannot be backed by an accessible source, remove it, or keep it marked ⚠️ *unsourced* and list it under gaps (never for critical claims).
+5. **Paywalled or login-only sources** (standards bodies, books) may be listed only together with a free source that backs the same claim, and are marked `(paywalled)`.
+6. **Links are checked** before every PR (`versioned-pr` skill). Broken links found later are fixed in a PATCH with a replacement source or an archived copy.
+7. **Not cited:** analogies, memory hooks, example sentences, self-check questions, and "My notes". Self-check answers rely on the cited sections above them.
+
+### 10.2 Tiers and self-evaluation 🔧
 
 Procedure in `.claude/skills/source-research/SKILL.md`. Summary:
 
@@ -194,7 +209,7 @@ Procedure in `.claude/skills/source-research/SKILL.md`. Summary:
   - **B** — reputable secondary: textbooks, university courses, established technical publishers, vendor engineering blogs.
   - **C** — community: Wikipedia, Stack Overflow, personal blogs, forums, videos. Use for orientation only, never as the sole source for a claim.
 - **Minimum per note:** at least 2 sources, at least 1 of tier A or B. Time-sensitive facts (⏳) need a source checked during this task.
-- Every note lists its sources in the "Sources" section, each with its tier and access date.
+- Every note lists its sources in the "Sources" section (ID `S<n>`, linked title, publisher, tier, what it backs, access date), and every row is cited at least once in the text.
 - **Self-evaluation** after every note, reported in the PR: number of sources by tier, claims marked ⚠️, gaps, and a verdict — *sufficient* / *needs more sources* (with what kind). If web search was unavailable, say so and mark the note `status: new` with a ⚠️ in Sources.
 - If the same gap keeps recurring (e.g. no access to a source type), propose a fix to the owner (new tool, connector, or source list) per §9.
 
