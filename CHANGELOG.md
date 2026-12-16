@@ -7,6 +7,7 @@ Note versions live in each note's frontmatter; the ruleset version lives in `CLA
 ## [Unreleased]
 
 ## [1.1.0] - 2026-12-16
+PR: #4
 
 Migration of the General area to template 2.0. IT Infrastructure and the Networking master follow in the next PR.
 
