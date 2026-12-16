@@ -7,6 +7,7 @@ Note versions live in each note's frontmatter; the ruleset version lives in `CLA
 ## [Unreleased]
 
 ## [1.0.0] - 2026-12-16
+PR: #3
 
 Major release: the note template changes, so existing notes need migration (planned as the next PR).
 
