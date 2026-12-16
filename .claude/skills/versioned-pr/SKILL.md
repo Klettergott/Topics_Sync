@@ -10,12 +10,17 @@ Read `CLAUDE.md` §7 and §8 first.
 ## 1. Branch
 - `git fetch origin main` and branch from it: `claude/<type>-<short-topic>` (or the branch the session assigns).
 - One coherent task per branch.
+- **Changelog drift check** (CLAUDE.md §7.3 rule 6): list recently merged PRs and confirm each has a release in `CHANGELOG.md`; backfill any gap in this PR.
+  ```bash
+  gh api 'repos/<owner>/<repo>/pulls?state=closed&per_page=20' --jq '.[] | select(.merged_at) | "#\(.number) \(.title)"'
+  grep -n '^## \[\|^PR: #' CHANGELOG.md
+  ```
 
 ## 2. Versions
 For each changed note:
 - Decide MAJOR / MINOR / PATCH per CLAUDE.md §7.1; set `version` and `updated`.
 - Review-only changes do not bump.
-For the ruleset: bump `ruleset_version` per §7.3 if `CLAUDE.md` or a skill changed.
+For the ruleset: bump `ruleset_version` per §7.4 if `CLAUDE.md` or a skill changed.
 
 ## 3. Changelog
 Under `## [Unreleased]` in `CHANGELOG.md`, add one line per change in the right group:
@@ -29,9 +34,10 @@ Under `## [Unreleased]` in `CHANGELOG.md`, add one line per change in the right 
 - 1.0.0 → 1.1.0 — added source list for Security (§10).
 ```
 
-Then turn `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` (repo bump per §7.2) and leave a fresh empty `## [Unreleased]` above it.
+Then turn `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` (repo bump per §7.2). Follow every rule in CLAUDE.md §7.3 (changelog discipline) and leave a fresh empty `## [Unreleased]` above it.
 
 ## 4. Checks (all must pass, or the PR says which failed and why)
+- `CHANGELOG.md` changed in this PR (`git diff --name-only origin/main | grep -q CHANGELOG.md`), with a release heading and one line per changed file.
 - `bookstack-markdown` pre-commit checklist for every changed `.md` under `Topics/`.
 - **Link check (CLAUDE.md §10.1):** extract every `https://` link from changed notes and request each one, e.g.
   ```bash
@@ -54,10 +60,11 @@ Then turn `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` (repo bump per §7.2) an
 - Body sections:
   1. **Summary** — 1–3 lines.
   2. **Files and versions** — table: file, old → new version, change type.
-  3. **Source self-evaluation** — table from `source-research` §5.
+  3. **Source self-evaluation** — table from `source-research` §6.
   4. **Unresolved links** — `[[links]]` without notes.
   5. **Ruleset changes** — applied (adaptive) and proposed (locked).
   6. **Open questions** — numbered, at most three.
+- After the PR number is known, add `PR: #<n>` under the release heading and push.
 - Add the owner as assignee and reviewer (best effort). Never merge it yourself.
 
 ## 7. After merge

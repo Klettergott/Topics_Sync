@@ -1,5 +1,5 @@
 ---
-ruleset_version: 1.0.0
+ruleset_version: 2.0.0
 ruleset_updated: 2026-12-16
 owner: Klettergott
 ---
@@ -34,7 +34,8 @@ Topics_Sync/
 ├── templates/
 │   └── topic-note.md          # the canonical note template
 ├── .claude/skills/            # task procedures (one folder per skill)
-├── Topics/                    # PLANNED: the notes, one folder per area
+├── Meta/                      # owner's reference material (e.g. Topic Absorber Prompt v2); not synced
+├── Topics/                    # the notes, one folder per area
 │   ├── Topics Index.md
 │   └── <Area>/
 │       ├── <Area>.md          # master glossary (MOC) of that area
@@ -48,7 +49,7 @@ Topics_Sync/
 
 1. `docs/` cheatsheets: Markdown syntax, note layout, BookStack compatibility, Mermaid.
 2. `config.yml` + `sync.py`: one-way, idempotent sync from a local checkout of `main` into BookStack via its REST API. Secrets come from environment variables or an untracked `.env`, never from the repo.
-3. Migration of the existing notes (General, IT Infrastructure, Networking master) into `Topics/` with the new frontmatter fields.
+3. Migration of the imported notes (General, IT Infrastructure, Networking master) to the current template: three levels, version fields, inline source links.
 
 ## 3. Settings 🔒
 
@@ -77,14 +78,43 @@ BookStack has four levels: **Shelf → Book → Chapter → Page**. The repo map
 | frontmatter `tags`, `area`, `status`, `version` | Page tags | see §6 |
 
 - Subfolders (chapters) are optional. Create one only when an area has more than ~25 notes, and name it after a section of the master file. Ask the owner before the first chapter in an area.
-- File and folder names must therefore be valid, readable BookStack names (see §5 naming).
+- File and folder names must therefore be valid, readable BookStack names (see §5.3 naming).
 
 ## 5. Note rules
 
 ### 5.1 Template 🔒
-Every topic note follows `templates/topic-note.md` exactly: same frontmatter keys, same section headings, same order. Omit only section 5 ("How it works") when there is no process, mechanism, hierarchy or sequence.
+Every topic note follows `templates/topic-note.md` exactly: same frontmatter keys, same section headings, same order:
 
-### 5.2 Naming 🔒
+1. Level 1 — Beginner: the picture
+2. Level 2 — Intermediate: how it works
+3. Level 3 — Expert: precise view
+4. Relation map
+5. Tools & ways to work with it
+6. Memorize the core
+7. Self-check (one question per level)
+8. Sources
+9. My notes
+
+Only optional parts: the Level 2 diagram (when there is no process, mechanism or hierarchy) and "Other meanings". Master files (MOCs) and cluster notes keep their own structure (`master-glossary` skill), but cluster notes still use the three levels.
+
+### 5.2 Three-level explanations 🔒 (owner rule, 2026-12-16)
+
+Every note explains its topic three times, each level building on the one before. A reader can stop after any level and still leave with a correct picture.
+
+| Level | Reader | Goal | Must contain | Must avoid |
+|---|---|---|---|---|
+| **1 — Beginner** | No prior knowledge | A mental picture and one link to everyday life | Plain-words definition, one analogy mapped point by point ("the router is like the post office sorting centre, the address is …"), one everyday situation | Jargon without a bracketed explanation, acronyms without long form, more than ~80 words |
+| **2 — Intermediate** | Basic to medium knowledge | Understand the mechanism while keeping the picture | Definition with the main terms, how it works in 3–6 steps tied back to the Level 1 picture, 2–5 key terms, area-of-use table, a diagram where there is a process | Spec-level detail, unexplained edge cases |
+| **3 — Expert** | Practitioners | Full, exact grasp including surrounding terms | Precise definition in standard/vendor terms, internals and parameters, standards with version/section, limits, edge cases, pitfalls, variants, expert related-terms table with `[[wikilinks]]` | Re-explaining Level 1/2, analogies instead of precision |
+
+Rules for all levels:
+- **Consistency:** Level 2 and 3 never contradict the Level 1 picture. If the analogy breaks at a deeper level, say where ("Unlike a real post office, …").
+- **Citations:** factual claims at every level are cited (§10.1); analogies are not.
+- **Depth setting:** "intelligent beginner" default depth (§3) applies to Level 1–2; Level 3 is always expert. `deeper` / `simpler` expand or tighten the levels, they never delete one.
+- **Self-check:** one question per level (Q1 Level 1, Q2 Level 2, Q3 Level 3).
+- **Terms:** every new term introduced at Level 3 appears either as a `[[wikilink]]` (future or existing note) or with a half-line definition.
+
+### 5.3 Naming 🔒
 - Title Case with spaces: `Cognitive Load.md`. Common acronyms stay acronyms (`OSPF.md`, `VLAN.md`); the long form goes into `aliases`.
 - No slashes, colons, apostrophes, question marks, `#`, `|`, `[`, `]` or other special characters.
 - No two names may differ only by capitalization.
@@ -92,18 +122,18 @@ Every topic note follows `templates/topic-note.md` exactly: same frontmatter key
 - Wikilinks must match filenames exactly. If a term already appears as a `[[wikilink]]` in a master file or note, use exactly that name.
 - `title` in frontmatter = filename without `.md` = BookStack page name.
 
-### 5.3 Input handling 🔒
+### 5.4 Input handling 🔒
 - One word, phrase, or topic → one note.
 - Several related words → one cluster note showing how they connect; separate notes only if the owner asks.
 - Several meanings across fields → cover the most common, list others in one line each; ask only if the meanings are completely unrelated.
 - A level or context ("expert", "for my job in marketing") changes depth and examples.
 
-### 5.4 Existing notes 🔒
+### 5.5 Existing notes 🔒
 - Search `Topics/` for the term **and its aliases** before writing. Update instead of duplicating.
 - **Never** remove or rewrite the owner's content in the "My notes" section, or the `confidence` value.
 
-### 5.5 Style 🔧
-- Concise: bullets and tables, no filler. Scannable in under 2 minutes.
+### 5.6 Style 🔧
+- Concise: bullets and tables, no filler. Each level scannable in under 2 minutes.
 - Concrete examples over abstract description.
 - Accuracy first: mark uncertain or disputed claims with ⚠️ and time-sensitive facts with ⏳ plus month/year (`⏳ Dec 2026`).
 - No invented sources, statistics, version numbers or quotes. Every factual claim carries an inline citation (§10.1).
@@ -121,14 +151,23 @@ The source must look right in **both** Obsidian and BookStack. BookStack's Markd
 | Heading links | `[[#Section]]` only inside master files | Converts to an in-page anchor link |
 | Callouts | Obsidian callouts: `> [!info]`, `> [!tip]` (→ success), `> [!warning]`, `> [!danger]` | Converts to BookStack callouts (`<p class="callout info">…</p>`) |
 | Core line | `> **Core in one line:** …` plain blockquote | Kept as a blockquote |
-| Mermaid | ` ```mermaid ` fenced block | Depends on owner decision (see Open questions in README / PR): kept as code block for a viewer hack, or pre-rendered to an image |
-| Self-check | `<details><summary>…</summary>` + blank line + answer + `</details>` | Kept as HTML ⚠️ to verify on the owner's BookStack |
+| Mermaid | ` ```mermaid ` fenced block | **Default:** kept as a `mermaid` code block, rendered by the BookStack Mermaid viewer hack if installed (see §6.1). Alternative (`config.yml` switch, planned): pre-render to image |
+| Self-check | `<details><summary>…</summary>` + blank line + answer + `</details>` | **Default:** kept as HTML (see §6.1). Fallback (`config.yml` switch, planned): question as bold line, answer in a callout |
 | Tables | Pipe tables with a header row; no line breaks inside cells | Kept |
 | Task lists | `- [ ]` / `- [x]` | Kept |
 | Code | Fenced blocks **with a language** (` ```bash `, ` ```text `) | Kept |
 | Emoji markers | ✅ ⚠️ ⏳ as plain Unicode | Kept |
 | Citations | `([S1](https://…))` plain Markdown link (§10.1) | Kept |
 | Images | PLANNED: `Topics/<Area>/_assets/<file>`, embedded with standard `![alt](path)` | Uploads as page image (planned) |
+
+### 6.1 Rendering defaults 🔧 (chosen by Claude, owner may override any time)
+
+The owner has not yet decided these. They are defaults, kept in one place so a change is a one-line edit here plus a `config.yml` switch.
+
+| Question | Default | Why | To change |
+|---|---|---|---|
+| Mermaid in BookStack | Keep `mermaid` code blocks in the source; owner may install the [BookStack Mermaid viewer hack](https://www.bookstackapp.com/hacks/mermaid-viewer) to render them | Source stays unchanged and Obsidian-native; no Node toolchain needed for the sync | `config.yml: mermaid: image` (planned) pre-renders to images |
+| Collapsible self-check | Keep `<details>` blocks | Works in Obsidian and GitHub; BookStack has collapsible blocks | `config.yml: details: callout` (planned) if they do not render on the owner's instance |
 
 **Tags** (frontmatter → BookStack tags, name/value pairs):
 
@@ -162,7 +201,20 @@ Frontmatter field `version` uses semantic versioning `MAJOR.MINOR.PATCH`:
 - When a PR is ready, `[Unreleased]` becomes a release heading `## [X.Y.Z] - YYYY-MM-DD`. Repo bump: MAJOR = template, folder layout or sync format changes that need migration; MINOR = new notes or features; PATCH = fixes only.
 - After merge, the release can be tagged `vX.Y.Z` on `main`.
 
-### 7.3 Ruleset
+### 7.3 Changelog discipline 🔒 (owner rule, 2026-12-16)
+
+The changelog must never fall behind the repository.
+
+1. **No PR without a changelog entry.** Every PR that changes any tracked file adds lines to `CHANGELOG.md` in the same PR. The `versioned-pr` check fails otherwise.
+2. **One line per changed file or per group of identical changes:** `` - `<path>` <old> → <new> — <what and why> ``. Notes always show their version; ruleset changes show `ruleset_version`.
+3. **Groups**, in this order: `Added`, `Changed`, `Fixed`, `Removed`, `Ruleset`. Empty groups are omitted.
+4. **Release on PR, not after:** the PR turns `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` (date the PR is opened) and leaves an empty `## [Unreleased]` above it. If `main` moved on and took that number, renumber before merge.
+5. **Link the PR:** each release heading is followed by `PR: #<n>` once the PR number is known (edit after opening).
+6. **Drift check at the start of every task:** compare the latest merged PRs (`gh api repos/<owner>/<repo>/pulls?state=closed`) with the releases in `CHANGELOG.md`. A merged PR with no release entry is added in the current PR under `Fixed` ("changelog: backfilled release X.Y.Z").
+7. **Never rewrite released entries**, except to fix a wrong fact; such fixes are logged under `Fixed`.
+8. **Ruleset history:** every change to `CLAUDE.md`, the template or a skill appears under `Ruleset` with the new `ruleset_version` and a reason.
+
+### 7.4 Ruleset
 `ruleset_version` at the top of this file, same semver logic: MAJOR = locked rule changed (owner approved), MINOR = new adaptive rule or new skill, PATCH = wording/clarification. Log every change under `### Ruleset` in `CHANGELOG.md`.
 
 ## 8. Git and PR workflow 🔒
@@ -170,7 +222,7 @@ Frontmatter field `version` uses semantic versioning `MAJOR.MINOR.PATCH`:
 1. Start from an up-to-date `main`. Work on a branch: `claude/<type>-<short-topic>` (types: `note`, `batch`, `docs`, `sync`, `rules`, `fix`), unless the session assigns a branch.
 2. One PR per coherent task (one topic, one batch, one tool change). Rule changes go in their own commit, labeled `rules:`.
 3. Commit messages: Conventional-Commit style — `note(networking): add OSPF 1.0.0`, `fix(general): correct Claude context window`, `rules: add source tiering`, `docs: add Mermaid cheatsheet`.
-4. Before opening a PR, run the checks in the `versioned-pr` skill (frontmatter, links, Mermaid, versions, changelog).
+4. Before opening a PR, run the checks in the `versioned-pr` skill (frontmatter, three levels, links, Mermaid, versions, changelog per §7.3).
 5. PR description: summary, list of notes with versions, source self-evaluation (§10), ruleset changes if any, open questions.
 6. Never push to `main` directly. Never force-push a branch with an open PR. Never merge your own PR; the owner merges.
 7. Never commit secrets (BookStack token id/secret, `.env`).
@@ -233,7 +285,7 @@ The owner can type these at any time. Each maps to a skill.
 
 ## 12. Reporting 🔧
 
-After each task, report in 1–5 lines: files and versions, folder, PR link, links that still have no note, and the source verdict. Ask open questions at the end, numbered, at most three at a time.
+After each task, report in 1–5 lines: files and versions, folder, PR link, changelog release, links that still have no note, and the source verdict. Ask open questions at the end, numbered, at most three at a time.
 
 ## 13. Skills index
 

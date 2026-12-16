@@ -9,8 +9,8 @@ Read `CLAUDE.md` first.
 
 ## `test me`
 1. Use the note discussed last (ask if unclear).
-2. Ask 3–5 questions, one at a time, mixing recall and scenario. Do not show answers first.
-3. After each answer: correct / partly / wrong, plus a 1–2 line explanation pointing to the note section.
+2. Ask 3–5 questions, one at a time, climbing the levels: start at Level 1, move to Level 2 and 3 only after a good answer. Do not show answers first.
+3. After each answer: correct / partly / wrong, plus a 1–2 line explanation pointing to the note section. End by naming the highest level the owner handled well.
 4. No file changes.
 
 ## `review`
