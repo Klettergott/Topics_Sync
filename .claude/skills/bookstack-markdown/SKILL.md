@@ -9,6 +9,7 @@ The conversion table lives in `CLAUDE.md` §6. This skill is the working checkli
 
 ## Facts this skill relies on (re-check ⏳ when BookStack updates)
 - BookStack's Markdown editor is CommonMark plus tables and task lists. ⏳ Dec 2026 — <https://www.bookstackapp.com/docs/user/markdown-editor>
+- Defaults for Mermaid and `<details>` are in CLAUDE.md §6.1.
 - BookStack does not render Mermaid natively; a community "Mermaid viewer" hack renders ` ```mermaid ` blocks on page view, not in exports. ⏳ Dec 2026 — <https://www.bookstackapp.com/hacks/mermaid-viewer>
 - BookStack has callouts (`info`, `success`, `warning`, `danger`) stored as `<p class="callout …">`.
 - ⚠️ Unverified: `<details>/<summary>` in Markdown-editor pages survive BookStack's HTML handling. Verify on the owner's instance before relying on it; fallback is a "Self-check" list with answers in a `> [!tip]` callout below each question.
@@ -38,11 +39,12 @@ The conversion table lives in `CLAUDE.md` §6. This skill is the working checkli
 ## Pre-commit checklist (run per changed file)
 - [ ] Frontmatter parses (`python3 -c "import yaml,sys; …"` or equivalent) and has every template key.
 - [ ] `title` == filename without `.md` == H1 text.
-- [ ] Filename passes the naming rules (CLAUDE.md §5.2).
+- [ ] Filename passes the naming rules (CLAUDE.md §5.3).
 - [ ] Every `[[link]]` resolves to a file in `Topics/` or is an intended future note (list the unresolved ones in the PR).
 - [ ] Mermaid blocks validated.
 - [ ] Tables have consistent column counts.
 - [ ] `<details>` blocks are closed and have the blank line.
 - [ ] Every factual claim has an inline `([S<n>](url))` citation; every Sources row is cited; citation URLs match the table.
 - [ ] Every source link returns a page without login or paywall (see `versioned-pr` link check).
+- [ ] "In one sentence" (Simple + Precise) and sections 1–9 present in template order; Level 1, 2 and 3 each filled (CLAUDE.md §5.2); three self-check questions.
 - [ ] Sources section present with tiers and "Read further" (notes only).

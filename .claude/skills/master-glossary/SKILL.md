@@ -12,7 +12,7 @@ Read `CLAUDE.md` first. Master files are the "Overview" page of a BookStack book
 2. Frontmatter: template keys, `tags: [moc, <field>, glossary]`, `version: 1.0.0`.
 3. Body, in this order:
    - `# <Field>`, core line, one paragraph explaining this is a map of content.
-   - **Naming conventions** used in the file (copy CLAUDE.md §5.2 essentials, plus field-specific ones).
+   - **Naming conventions** used in the file (copy CLAUDE.md §5.3 essentials, plus field-specific ones).
    - **Table of contents** with `[[#<n>. Section]]` links.
    - **Overall mindmap** (≤ ~12 first-level nodes).
    - One `##` section per subfield: a short mindmap, then a bullet list `- [[Term]] — one-line explanation`. Mark existing notes with ✅ and time-sensitive lines with ⏳.
