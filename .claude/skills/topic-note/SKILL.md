@@ -21,7 +21,7 @@ Read `CLAUDE.md` first. This skill produces or changes notes in `Topics/<Area>/`
 3. **Pick the area** from CLAUDE.md §3. Ask before creating a new area.
 4. **Research** with the `source-research` skill. Collect at least 2 accessible sources (≥1 tier A/B) before writing claims, and cite each claim inline as you write it.
 5. **Write** from `templates/topic-note.md`:
-   - Write the three levels in order (CLAUDE.md §5.2): Level 1 first, then check that Level 2 and 3 extend its picture without contradicting it.
+   - Write "In one sentence" (Simple for a 12-year-old, Precise for an expert) first, then the three levels in order (CLAUDE.md §5.2): Level 1 first, then check that Level 2 and 3 extend its picture without contradicting it.
    - Fill every placeholder; delete the Level 2 diagram line only if there is no process, mechanism or hierarchy.
    - Section 4 always has a diagram (`mindmap` by default, `graph LR` when edges need labels).
    - Follow the `bookstack-markdown` skill for every element.
@@ -38,8 +38,8 @@ Old v2 sections map like this:
 
 | v2 section | Goes to |
 |---|---|
-| 1. Definition — Simple | Level 1 "In plain words" |
-| 1. Definition — Precise | Level 2 "Definition" (and sharpened in Level 3 "Precise definition") |
+| 1. Definition — Simple | "In one sentence" — Simple (kept as is unless a source contradicts it) |
+| 1. Definition — Precise | "In one sentence" — Precise (kept as is unless a source contradicts it) |
 | 1. Definition — Other meanings | Level 3 "Other meanings" |
 | 2. In a sentence — Everyday / Professional | Level 1 / Level 2 sentences |
 | 3. Area of involvement | Level 2 table |
@@ -58,7 +58,7 @@ Steps: map existing content, fill the missing parts (Level 1 everyday situation,
 10. **Report** per CLAUDE.md §12.
 
 ## Quality bar
-- Core line ≤ 15 words. Level 1 understandable by a 12-year-old; Level 3 satisfies a practitioner.
+- Core line ≤ 15 words. Simple sentence: no jargon. Precise sentence: no simplification. Level 1 understandable by a 12-year-old; Level 3 satisfies a practitioner.
 - Examples concrete (real commands, real products, real numbers with sources).
 - Every factual claim cited inline with a public link (CLAUDE.md §10.1); no citation, no claim.
 - Every claim that might be outdated: ⏳ with month/year. Every disputed claim: ⚠️.

@@ -19,6 +19,10 @@ status: new
 
 > **Core in one line:** <the essence in 15 words or fewer>
 
+## In one sentence
+- **Simple (a 12-year-old gets it):** <one sentence, everyday words, no jargon> ([S1](<url>))
+- **Precise (expert):** <one sentence with exact terminology> ([S1](<url>))
+
 ## 1. Level 1 — Beginner: the picture
 
 *For someone with no prior knowledge. Goal: a mental picture and one connection to everyday life.*
@@ -48,7 +52,7 @@ status: new
 
 *For practitioners. Goal: the full, exact picture, including the terms around it.*
 
-- **Precise definition:** <formal definition in the standard's or vendor's terminology> ([S1](<url>))
+- **Formal definition:** <full definition as the standard or vendor states it; may be longer than the one-sentence Precise version> ([S1](<url>))
 - **Mechanics in detail:** <internals, algorithms, states, packet/data formats, parameters, defaults> ([S1](<url>))
 - **Standards & specifications:** <RFC / IEEE / ISO / vendor spec with version and section> ([S1](<url>))
 - **Limits, edge cases, pitfalls:** <what breaks, scaling limits, security implications, common misconfigurations> ([S3](<url>))

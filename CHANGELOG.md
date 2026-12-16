@@ -12,14 +12,14 @@ PR: #3
 Major release: the note template changes, so existing notes need migration (planned as the next PR).
 
 ### Changed
-- `templates/topic-note.md` — template 2.0: three explanation levels (Beginner picture, Intermediate mechanism, Expert precise view) replace "Definition", "In a sentence", "Area of involvement" and "How it works"; self-check gets one question per level; sections renumbered 1–9 ("My notes" is 9 again).
+- `templates/topic-note.md` — template 2.0: "In one sentence" section keeps the Simple (age 12) and Precise (expert) one-sentence definitions on top; three explanation levels (Beginner picture, Intermediate mechanism, Expert precise view) replace "Definition", "In a sentence", "Area of involvement" and "How it works"; self-check gets one question per level; sections renumbered 1–9 ("My notes" is 9 again).
 - `README.md` — layout updated (`Topics/` and `Meta/` now exist; levels explained).
 
 ### Fixed
 - `CHANGELOG.md` — added `PR: #n` lines to releases 0.1.0 and 0.2.0 (new rule §7.3.5).
 
 ### Ruleset
-- 1.0.0 → 2.0.0 — new locked rule §5.2 "Three-level explanations" (owner request); §5.1 lists the new section order; naming/input/existing/style rules renumbered to §5.3–§5.6.
+- 1.0.0 → 2.0.0 — new locked rule §5.2 "Three-level explanations" plus the one-sentence Simple/Precise definitions on top (owner requests); §5.1 lists the new section order; naming/input/existing/style rules renumbered to §5.3–§5.6.
 - 2.0.0 — new locked rule §7.3 "Changelog discipline" (owner request): no PR without a changelog entry, one line per file, release on PR, `PR: #n` link, drift check at the start of every task, released entries are not rewritten.
 - 2.0.0 — new §6.1 "Rendering defaults": Mermaid stays as code blocks (viewer hack optional), `<details>` kept; both switchable later in `config.yml`.
 - 2.0.0 — skills updated: `topic-note` (three levels, v2 → 2.0 migration map), `versioned-pr` (drift check, changelog check, PR link), `bookstack-markdown` (level checklist), `vault-maintenance` (quiz climbs the levels), section references fixed in `master-glossary`.

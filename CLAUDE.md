@@ -85,6 +85,7 @@ BookStack has four levels: **Shelf → Book → Chapter → Page**. The repo map
 ### 5.1 Template 🔒
 Every topic note follows `templates/topic-note.md` exactly: same frontmatter keys, same section headings, same order:
 
+0. In one sentence (unnumbered heading): Simple + Precise
 1. Level 1 — Beginner: the picture
 2. Level 2 — Intermediate: how it works
 3. Level 3 — Expert: precise view
@@ -101,11 +102,17 @@ Only optional parts: the Level 2 diagram (when there is no process, mechanism or
 
 Every note explains its topic three times, each level building on the one before. A reader can stop after any level and still leave with a correct picture.
 
+**One-sentence definitions stay, on top of the levels** (owner rule, 2026-12-16). Directly under the core line, the "In one sentence" section gives:
+- **Simple** — one sentence a 12-year-old understands: everyday words, no jargon.
+- **Precise** — one sentence an expert accepts: exact terminology, no simplification.
+
+They are the quickest entry and the quickest refresher; the levels then expand them. Both are cited.
+
 | Level | Reader | Goal | Must contain | Must avoid |
 |---|---|---|---|---|
 | **1 — Beginner** | No prior knowledge | A mental picture and one link to everyday life | Plain-words definition, one analogy mapped point by point ("the router is like the post office sorting centre, the address is …"), one everyday situation | Jargon without a bracketed explanation, acronyms without long form, more than ~80 words |
 | **2 — Intermediate** | Basic to medium knowledge | Understand the mechanism while keeping the picture | Definition with the main terms, how it works in 3–6 steps tied back to the Level 1 picture, 2–5 key terms, area-of-use table, a diagram where there is a process | Spec-level detail, unexplained edge cases |
-| **3 — Expert** | Practitioners | Full, exact grasp including surrounding terms | Precise definition in standard/vendor terms, internals and parameters, standards with version/section, limits, edge cases, pitfalls, variants, expert related-terms table with `[[wikilinks]]` | Re-explaining Level 1/2, analogies instead of precision |
+| **3 — Expert** | Practitioners | Full, exact grasp including surrounding terms | Formal definition in standard/vendor terms, internals and parameters, standards with version/section, limits, edge cases, pitfalls, variants, expert related-terms table with `[[wikilinks]]` | Re-explaining Level 1/2, analogies instead of precision |
 
 Rules for all levels:
 - **Consistency:** Level 2 and 3 never contradict the Level 1 picture. If the analogy breaks at a deeper level, say where ("Unlike a real post office, …").

@@ -46,5 +46,5 @@ The conversion table lives in `CLAUDE.md` §6. This skill is the working checkli
 - [ ] `<details>` blocks are closed and have the blank line.
 - [ ] Every factual claim has an inline `([S<n>](url))` citation; every Sources row is cited; citation URLs match the table.
 - [ ] Every source link returns a page without login or paywall (see `versioned-pr` link check).
-- [ ] Sections 1–9 present in template order; Level 1, 2 and 3 each filled (CLAUDE.md §5.2); three self-check questions.
+- [ ] "In one sentence" (Simple + Precise) and sections 1–9 present in template order; Level 1, 2 and 3 each filled (CLAUDE.md §5.2); three self-check questions.
 - [ ] Sources section present with tiers and "Read further" (notes only).
