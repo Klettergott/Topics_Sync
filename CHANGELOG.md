@@ -6,6 +6,12 @@ Note versions live in each note's frontmatter; the ruleset version lives in `CLA
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Added
+- Imported existing notes unchanged (byte-for-byte, pre-repo template, no `version` field yet): 15 notes in `Topics/General/`, 21 notes in `Topics/IT Infrastructure/`, master `Topics/Networking/Networking.md`.
+- `Meta/Topic Absorber Prompt v2.md` — the original prompt the notes were written with.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
