@@ -1,0 +1,59 @@
+---
+name: versioned-pr
+description: Bump note and repo versions, update CHANGELOG.md, run checks, commit and open a pull request. Use at the end of every task that changes files in this repo.
+---
+
+# Versioned PR
+
+Read `CLAUDE.md` §7 and §8 first.
+
+## 1. Branch
+- `git fetch origin main` and branch from it: `claude/<type>-<short-topic>` (or the branch the session assigns).
+- One coherent task per branch.
+
+## 2. Versions
+For each changed note:
+- Decide MAJOR / MINOR / PATCH per CLAUDE.md §7.1; set `version` and `updated`.
+- Review-only changes do not bump.
+For the ruleset: bump `ruleset_version` per §7.3 if `CLAUDE.md` or a skill changed.
+
+## 3. Changelog
+Under `## [Unreleased]` in `CHANGELOG.md`, add one line per change in the right group:
+
+```markdown
+### Added
+- `Topics/Networking/OSPF.md` 1.0.0 — new note.
+### Changed
+- `Topics/Networking/Networking.md` 1.0.0 → 1.0.1 — marked OSPF ✅.
+### Ruleset
+- 1.0.0 → 1.1.0 — added source list for Security (§10).
+```
+
+Then turn `[Unreleased]` into `## [X.Y.Z] - YYYY-MM-DD` (repo bump per §7.2) and leave a fresh empty `## [Unreleased]` above it.
+
+## 4. Checks (all must pass, or the PR says which failed and why)
+- `bookstack-markdown` pre-commit checklist for every changed `.md` under `Topics/`.
+- No file outside the task scope changed (`git diff --stat`).
+- No secrets: `git diff | grep -iE "token|secret|password"` reviewed.
+- Once `sync.py` exists (planned): `python sync.py --dry-run` against the branch shows the expected pages/tags.
+
+## 5. Commit
+- Conventional style: `note(<area>): add <Topic> 1.0.0`, `fix(<area>): …`, `docs: …`, `sync: …`, `rules: …`, `chore: release X.Y.Z`.
+- Rule/skill changes in a separate `rules:` commit.
+- End each message with the session's attribution lines if the environment requires them.
+
+## 6. Pull request
+- Push with `git push -u origin <branch>`; open the PR against `main` with `gh api repos/<owner>/<repo>/pulls`.
+- Title: same style as the main commit.
+- Body sections:
+  1. **Summary** — 1–3 lines.
+  2. **Files and versions** — table: file, old → new version, change type.
+  3. **Source self-evaluation** — table from `source-research` §5.
+  4. **Unresolved links** — `[[links]]` without notes.
+  5. **Ruleset changes** — applied (adaptive) and proposed (locked).
+  6. **Open questions** — numbered, at most three.
+- Add the owner as assignee and reviewer (best effort). Never merge it yourself.
+
+## 7. After merge
+- Optional: tag `vX.Y.Z` on `main` when the owner asks.
+- The owner pulls `main` and runs `sync.py` (planned) to update BookStack.
