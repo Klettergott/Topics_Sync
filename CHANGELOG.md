@@ -6,6 +6,32 @@ Note versions live in each note's frontmatter; the ruleset version lives in `CLA
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+PR: #4
+
+Migration of the General area to template 2.0. IT Infrastructure and the Networking master follow in the next PR.
+
+### Changed
+- `Topics/General/AI Agent.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Chain of Thought.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Claude.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Context Engineering.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Context Window.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Few-Shot Prompting.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Fine-Tuning.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Hallucination.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Large Language Model.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Prompt Caching.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Prompt Chaining.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Prompt Engineering.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Prompt Injection.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Retrieval-Augmented Generation.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+- `Topics/General/Tokenization.md` — → 1.0.0 — migrated to template 2.0 (one-sentence definitions, three levels, inline source links, Sources table)
+
+### Fixed
+- `Topics/General/Prompt Engineering.md` 1.0.0 — role-prompting tip corrected: Anthropic's docs say a single role sentence makes a difference (old note said roles add little).
+- `Topics/General/Claude.md` 1.0.0 — removed milestones and claims that could not be verified (Claude 2 date, constitution date, Mythos Preview, "sampling parameters no longer accepted"); Fable/Mythos "same model" claim marked ⚠️.
+
 ## [1.0.0] - 2026-12-16
 PR: #3
 
