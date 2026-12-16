@@ -1,2 +1,22 @@
 # Topics_Sync
-Topics Collection in .md files to organize and summarize knowledge to technical topics
+
+A versioned collection of Markdown topic notes ("Topic Absorber" notes) on technical subjects, readable in **Obsidian** and importable into **BookStack**.
+
+## How it works
+1. The owner drops a topic; Claude writes or updates a note in `Topics/<Area>/` following `templates/topic-note.md`.
+2. Every change arrives as a pull request with note versions and a `CHANGELOG.md` entry.
+3. After merging, the owner pulls `main` and runs `sync.py` (planned) to update BookStack: `Topics` shelf → one book per area → pages per note, with tags from the frontmatter.
+
+## Layout
+| Path | Content |
+|---|---|
+| `CLAUDE.md` | Rules for Claude (versioned) |
+| `.claude/skills/` | Step-by-step procedures Claude follows |
+| `templates/topic-note.md` | Note template |
+| `CHANGELOG.md` | History of notes, tools and ruleset |
+| `Topics/` | Notes (planned, migration PR) |
+| `docs/` | Markdown layout + syntax cheatsheets (planned) |
+| `config.yml`, `sync.py` | BookStack sync (planned) |
+
+## Commands
+See `CLAUDE.md` §11: `<topic>`, `deeper`, `simpler`, `connect: A + B`, `update`, `master:`, `batch:`, `test me`, `review`, `index`, `missing`, `rules`.
